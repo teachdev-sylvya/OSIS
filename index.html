@@ -34,27 +34,32 @@ label{display:block;font-size:13px;color:var(--abu);margin:10px 0 4px}
 /* Kerangka */
 header{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,var(--biru),var(--biru2));color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;border-bottom:4px solid var(--emas)}
 header h1 .y{color:var(--emas)}
-header h1{font-size:16px;margin:0;line-height:1.2;flex:1}
-header h1 small{display:block;font-weight:400;opacity:.8;font-size:12px}
-header .aksi{display:flex;gap:4px}
-header .aksi button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:5px 4px 4px;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:50px;cursor:pointer;position:relative}
-header .aksi button b{font-size:17px;line-height:1}
+header h1{font-size:32px;margin:0;line-height:1.15;flex:1;letter-spacing:.5px}
+header h1 small{display:block;font-weight:400;opacity:.85;font-size:15px;letter-spacing:0}
+header .aksi{display:flex;gap:8px}
+header .aksi button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:8px 10px 6px;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:84px;cursor:pointer;position:relative}
+header .aksi button b{font-size:22px;line-height:1}
 header .aksi button:active{transform:scale(.95)}
 header .aksi .simpan{background:var(--emas);color:#1b2333}
 #aBadge{position:absolute;top:-5px;right:-5px;background:var(--merah);color:#fff;border-radius:10px;font-size:10px;padding:1px 5px;font-style:normal}
 #aBadge:empty{display:none}
 #prog{position:absolute;left:0;right:0;bottom:-4px;height:4px;background:rgba(255,255,255,.25)}
 #prog i{display:block;height:100%;width:0;background:#fff;transition:width .35s}
-#progTeks{position:fixed;top:64px;right:12px;z-index:59;background:#fff;color:var(--biru);border:1px solid var(--garis);border-radius:10px;padding:6px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-#notif{position:fixed;top:64px;right:12px;z-index:60;background:var(--hijau);color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:82vw;font-weight:600;font-size:14px}
+#progTeks{position:fixed;top:calc(var(--hh) + 10px);right:12px;z-index:59;background:#fff;color:var(--biru);border:1px solid var(--garis);border-radius:10px;padding:6px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+#notif{position:fixed;top:calc(var(--hh) + 10px);right:12px;z-index:60;background:var(--hijau);color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:82vw;font-weight:600;font-size:14px}
 #notif.gagal{background:var(--merah)}
 .mhead{position:sticky;top:-16px;z-index:2;background:#fff;margin:-16px -16px 10px;padding:12px 16px;border-bottom:1px solid var(--garis);display:flex;align-items:center;gap:8px}
 .mhead h2{flex:1;margin:0;font-size:17px;color:var(--biru)}
-@media(max-width:400px){header h1 small{display:none} header .aksi button{min-width:44px;font-size:9.5px}}
-main{max-width:980px;margin:0 auto;padding:14px 14px 90px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid var(--garis);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;max-width:140px;border:0;background:none;padding:11px 2px;font-size:12px;color:var(--abu);font-weight:600;border-top:3px solid transparent}
-nav button.aktif{color:var(--biru);border-top-color:var(--emas);background:#fff8dc}
+@media(max-width:640px){header h1{font-size:22px} header h1 small{font-size:12px} header .aksi{gap:4px} header .aksi button{min-width:52px;font-size:11px;padding:6px 4px 5px} header .aksi button b{font-size:18px}}
+@media(max-width:400px){header h1 small{display:none} header .aksi button{min-width:46px;font-size:10px}}
+main{max-width:1000px;margin:0 0 0 var(--nw);padding:18px 20px 40px}
+@media(min-width:1260px){main{margin-left:calc(var(--nw) + (100vw - var(--nw) - 1000px) / 2 - 10px)}}
+:root{--nw:220px;--hh:74px}
+nav{position:fixed;top:var(--hh);bottom:0;left:0;width:var(--nw);z-index:15;background:#fff;border-right:1px solid var(--garis);display:flex;flex-direction:column;padding:12px 0;overflow-y:auto}
+nav button{border:0;background:none;padding:15px 22px;font-size:16px;color:var(--abu);font-weight:600;text-align:left;border-left:5px solid transparent;cursor:pointer}
+nav button:hover{background:#f3f6fc}
+nav button.aktif{color:var(--biru);border-left-color:var(--emas);background:#fff8dc}
+@media(max-width:640px){:root{--nw:78px} nav{padding:6px 0} nav button{padding:14px 4px;font-size:11.5px;text-align:center;border-left-width:4px} main{padding:12px 10px 30px}}
 .kartu{background:var(--kartu);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .kartu h2{font-size:16px;margin:0 0 8px;color:var(--biru)}
 .btn.kuning{background:var(--emas);color:#1b2333}
@@ -106,7 +111,7 @@ table.t td.c,table.t th.c{text-align:center}
 table.t input{padding:6px 8px;border-radius:6px}
 
 /* Toast & modal */
-#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:#1b2333;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:50;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b2333;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:50;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #toast button{background:none;border:0;color:var(--emas);font-weight:700;cursor:pointer}
 .modal{position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}
 .modal .kotak{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
@@ -466,7 +471,7 @@ function masuk() {
   $("#login").classList.add("hidden");
   ["#hdr", "#main", "#nav"].forEach(s => $(s).classList.remove("hidden"));
   $("#hdrSub").textContent = `${S.sess.nama} · ${S.sess.role === "pembina" ? "Pembina" : "Pengurus OSIS"}`;
-  bangunNav(); bukaTab(S.tab); setStatus();
+  bangunNav(); bukaTab(S.tab); setStatus(); setTimeout(ukurHeader, 30);
   if (lokal()) { cekSeed(); } else tarik();
 }
 function keluar() { S.sess = null; ls.set("sess", null); tampilLogin(); }
@@ -1431,6 +1436,8 @@ if (API_URL && S.sess && S.sess.lokal) { // server sudah terpasang: tinggalkan m
   S.sess = null; ls.set("sess", null); TABEL.forEach(t => S.data[t] = []); delete S.data.__lokal; S.queue = []; simpanLokal();
 }
 if (S.sess) masuk(); else tampilLogin();
+function ukurHeader() { const h = $("#hdr"); if (h && h.offsetHeight) document.documentElement.style.setProperty("--hh", h.offsetHeight + "px"); }
+window.addEventListener("resize", ukurHeader); setTimeout(ukurHeader, 50);
 </script>
 </body>
 </html>
