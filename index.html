@@ -7,7 +7,10 @@
 <meta name="theme-color" content="#0d3b8c">
 <link rel="icon" href="logo-osis.png">
 <link rel="apple-touch-icon" href="logo-osis.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>try { if (JSON.parse(localStorage.getItem("osis_tema")) === "ceria") document.documentElement.classList.add("ceria"); } catch (e) {}</script>
 <style>
 :root{
   --biru:#0d3b8c; --biru2:#1a5fd0; --emas:#f5b800; --kuning2:#ffe27a; --bg:#f3f5f9; --kartu:#fff;
@@ -135,6 +138,59 @@ table.t input{padding:6px 8px;border-radius:6px}
 .org b{display:block;font-size:13px;line-height:1.2}
 .org .jb{display:inline-block;margin-top:4px;background:#fff3c4;color:#8a6400;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700}
 .org .kl{display:block;font-size:11px;color:var(--abu);margin-top:2px}
+
+/* Pilihan tema */
+.tema-pilih{margin-top:auto;padding:14px 14px 6px;border-top:1px solid var(--garis)}
+.tema-pilih span{display:block;font-size:12px;color:var(--abu);font-weight:600;margin-bottom:6px}
+.tema-pilih div{display:flex;gap:6px}
+.tema-pilih button{flex:1;border:1px solid var(--garis);background:#fff;border-radius:10px;padding:8px 4px;font-size:13px;font-weight:600;color:var(--abu);text-align:center;cursor:pointer;border-left:1px solid var(--garis)}
+.tema-pilih button.on{background:var(--biru);color:#fff;border-color:var(--biru)}
+@media(max-width:640px){.tema-pilih{padding:10px 4px 4px}.tema-pilih div{flex-direction:column}.tema-pilih button{font-size:11px;padding:7px 2px}.tema-pilih span{text-align:center;font-size:10.5px}}
+
+/* ===== TEMA CERIA ===== */
+html.ceria{--biru:#2f6bff;--biru2:#3ec5ff;--emas:#ffc928;--bg:#fff6fb;--teks:#2b2d52;--abu:#7a7ca3;--garis:#ffe0ef;--pink:#ff6fae;--hijau:#22b573;--merah:#ff5a6e}
+html.ceria body{font-family:"Fredoka","Nunito",system-ui,sans-serif;font-size:16px;background:radial-gradient(circle at 10% 0%,#fff0b8 0,transparent 30%),radial-gradient(circle at 95% 20%,#ffd9ec 0,transparent 35%),radial-gradient(circle at 50% 100%,#d6f1ff 0,transparent 40%),var(--bg);background-attachment:fixed}
+html.ceria button,html.ceria input,html.ceria select,html.ceria textarea{font-family:inherit}
+html.ceria header{background:linear-gradient(110deg,#2f6bff 0%,#3ec5ff 55%,#ff8fc4 100%);border-bottom:5px solid var(--emas)}
+html.ceria header h1{font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+html.ceria header .aksi button{background:rgba(255,255,255,.28);border-radius:16px}
+html.ceria header .aksi .simpan{background:var(--emas);color:#5a3b00;box-shadow:0 3px 0 #e0a800}
+html.ceria .kartu,html.ceria .angka,html.ceria .pres{border-radius:22px;box-shadow:0 6px 18px rgba(255,111,174,.12),0 2px 0 #ffe0ef}
+html.ceria .kartu h2{color:#ff4f9a;font-weight:700}
+html.ceria .grid .angka:nth-child(4n+1){border-left-color:#ff6fae}
+html.ceria .grid .angka:nth-child(4n+2){border-left-color:#3ec5ff}
+html.ceria .grid .angka:nth-child(4n+3){border-left-color:#ffc928}
+html.ceria .grid .angka:nth-child(4n+4){border-left-color:#22b573}
+html.ceria .angka b{color:#2f6bff}
+html.ceria .btn{border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+html.ceria .btn.sek{background:#e6f4ff;color:#2f6bff}
+html.ceria .btn.kuning{background:var(--emas);color:#5a3b00}
+html.ceria .btn.merah{background:#ffe3e8;color:#e23d55}
+html.ceria .chip{border-radius:999px;border-color:#ffd0e6}
+html.ceria .chip.on{background:linear-gradient(90deg,#ff6fae,#ff9ec9);border-color:#ff6fae}
+html.ceria input,html.ceria select,html.ceria textarea{border-radius:14px;border-color:#ffd0e6}
+html.ceria .badge.biru{background:#e3f2ff;color:#2f6bff}
+html.ceria .badge.kuning{background:#fff3c2;color:#a46c00}
+html.ceria .badge.hijau{background:#dcfbe9;color:#139158}
+html.ceria nav{background:rgba(255,255,255,.85);backdrop-filter:blur(6px)}
+html.ceria nav button{border-radius:0 18px 18px 0;margin:2px 10px 2px 0;font-size:17px}
+@media(max-width:640px){html.ceria nav button{font-size:11.5px;margin:2px 3px 2px 0;padding:14px 1px;border-radius:0 14px 14px 0}}
+html.ceria nav button.aktif{background:linear-gradient(90deg,#ffe3f1,#fff6d6);color:#ff4f9a;border-left-color:#ff6fae}
+html.ceria .hero,html.ceria #login .logo-teks{background:linear-gradient(120deg,#2f6bff,#3ec5ff 60%,#ff8fc4);border-radius:26px}
+html.ceria .bar i{background:linear-gradient(90deg,#ff6fae,#ffc928)}
+html.ceria .org{border-radius:20px;border-top-color:#ff6fae}
+html.ceria .org.utama{border-top-color:#3ec5ff}
+html.ceria .org .ft{border-color:#ffc928}
+html.ceria .siswa-btn{border-radius:16px;border-color:#ffe0ef}
+html.ceria .siswa-btn:active{background:#fff0f7}
+html.ceria .peringatan{background:#fff3c2;border-radius:16px}
+html.ceria .modal .kotak{border-radius:26px 26px 0 0}
+@media(min-width:700px){html.ceria .modal .kotak{border-radius:26px}}
+html.ceria .tema-pilih button{margin:0;border-radius:12px;font-size:13px;border-left:1px solid var(--garis)}
+html.ceria .tema-pilih button.on{background:linear-gradient(90deg,#ff6fae,#ffb347);border-color:#ff6fae}
+html.ceria table.t th{background:#fff0f7}
+html.ceria #toast{border-radius:18px;background:#2b2d52}
+html.ceria #notif{border-radius:18px}
 
 /* Cetak */
 #cetak{display:none}
@@ -491,15 +547,25 @@ function daftarTab() {
   return t;
 }
 function bangunNav() {
-  $("#nav").innerHTML = daftarTab().map(([k, n]) => `<button data-tab="${k}">${n}</button>`).join("");
-  $("#nav").querySelectorAll("button").forEach(b => b.onclick = () => bukaTab(b.dataset.tab));
+  $("#nav").innerHTML = daftarTab().map(([k, n]) => `<button data-tab="${k}">${n}</button>`).join("") +
+    `<div class="tema-pilih"><span>Tema</span><div><button data-tema="serius">Serius</button><button data-tema="ceria">Ceria</button></div></div>`;
+  $("#nav").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => bukaTab(b.dataset.tab));
+  $("#nav").querySelectorAll("[data-tema]").forEach(b => b.onclick = () => pasangTema(b.dataset.tema, true));
+  pasangTema(ls.get("tema", "serius"));
+}
+function pasangTema(t, ganti) {
+  document.documentElement.classList.toggle("ceria", t === "ceria");
+  ls.set("tema", t);
+  document.querySelectorAll("[data-tema]").forEach(b => b.classList.toggle("on", b.dataset.tema === t));
+  setTimeout(ukurHeader, 60);
+  if (ganti) notif(t === "ceria" ? "✓ Tema Ceria dipakai" : "✓ Tema Serius dipakai");
 }
 S.hist = [];
 function bukaTab(t, tanpaRiwayat) {
   if (!daftarTab().some(x => x[0] === t)) t = "beranda";
   if (!tanpaRiwayat && S.tab !== t) { S.hist.push(S.tab); if (S.hist.length > 30) S.hist.shift(); }
   S.tab = t; ls.set("tab", t);
-  $("#nav").querySelectorAll("button").forEach(b => b.classList.toggle("aktif", b.dataset.tab === t));
+  $("#nav").querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("aktif", b.dataset.tab === t));
   ({beranda: vBeranda, proker: vProker, disiplin: vDisiplin, terlambat: vTerlambat, prestasi: vPrestasi, laporan: vLaporan, data: vData, akun: vAkun})[t]();
   window.scrollTo(0, 0);
 }
