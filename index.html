@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OSIS LIMATA · SMP Negeri 5 Tangerang</title>
 <meta name="theme-color" content="#0d3b8c">
-<link rel="icon" href="logo-osis.png">
-<link rel="apple-touch-icon" href="logo-osis.png">
+<link rel="icon" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -37,6 +38,9 @@ label{display:block;font-size:13px;color:var(--abu);margin:10px 0 4px}
 /* Kerangka */
 header{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,var(--biru),var(--biru2));color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;border-bottom:4px solid var(--emas)}
 header h1 .y{color:var(--emas)}
+.ikon-app{width:54px;height:54px;border-radius:14px;flex:0 0 auto;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+@media(max-width:640px){.ikon-app{width:38px;height:38px;border-radius:10px}}
+@media(max-width:400px){.ikon-app{display:none}}
 header h1{font-size:32px;margin:0;line-height:1.15;flex:1;letter-spacing:.5px}
 header h1 small{display:block;font-weight:400;opacity:.85;font-size:15px;letter-spacing:0}
 header .aksi{display:flex;gap:8px}
@@ -147,54 +151,82 @@ table.t input{padding:6px 8px;border-radius:6px}
 .tema-pilih button.on{background:var(--biru);color:#fff;border-color:var(--biru)}
 @media(max-width:640px){.tema-pilih{padding:10px 4px 4px}.tema-pilih div{flex-direction:column}.tema-pilih button{font-size:11px;padding:7px 2px}.tema-pilih span{text-align:center;font-size:10.5px}}
 
-/* ===== TEMA CERIA (pastel seperti dashboard Ibu Devy) ===== */
+/* ===== TEMA CERIA — gaya dashboard "Aplikasi Ku" milik Ibu Devy ===== */
 html.ceria{--biru:#7b68d9;--biru2:#8b6cf0;--emas:#f7c948;--bg:#cbbff2;--teks:#3f3470;--abu:#7a6fa6;--garis:#e4dcff;--hijau:#3fbf74;--merah:#f0569a;
-  --pink:#fbd3e4;--pinkD:#f0569a;--mint:#d6f1df;--mintD:#3fbf74;--peach:#ffe6c7;--peachD:#f5a524;--lilac:#e4dcff;--lilacD:#8b6cf0;--blue:#d9e6ff;--blueD:#5b8def;--paper:#fffbfe}
-html.ceria body{font-family:"Fredoka",system-ui,sans-serif;font-size:16px;
+  --line:#bfaef0;--paper:#fffbfe;--pink:#fbd3e4;--pinkD:#f0569a;--mint:#d6f1df;--mintD:#3fbf74;--peach:#ffe6c7;--peachD:#f5a524;--lilac:#e4dcff;--lilacD:#8b6cf0;--blue:#d9e6ff;--blueD:#5b8def}
+html.ceria body{font-family:"Fredoka",system-ui,sans-serif;font-size:16px;color:var(--teks);
   background:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px) 0 0/28px 28px,
   radial-gradient(900px 500px at 15% 0%,#ddd3fb 0%,transparent 60%),radial-gradient(900px 600px at 100% 100%,#b6a5ea 0%,transparent 60%),var(--bg);background-attachment:fixed}
-html.ceria button,html.ceria input,html.ceria select,html.ceria textarea{font-family:inherit}
-html.ceria label,html.ceria .ket{font-family:"Patrick Hand",cursive;font-size:1.05em}
-html.ceria header h1 small{font-family:"Patrick Hand",cursive;font-size:17px}
-html.ceria header{background:var(--lilac);color:var(--teks);border-bottom:4px solid #fff;box-shadow:0 4px 0 var(--line,#bfaef0)}
-html.ceria header h1{color:var(--teks)} html.ceria header h1 .y{color:var(--lilacD)}
-html.ceria header .aksi button{background:#fff;color:var(--teks);border-radius:16px;box-shadow:0 0 0 2px #bfaef0 inset}
-html.ceria header .aksi .simpan{background:var(--peach);color:#8a5a00;box-shadow:0 0 0 2px #f5c58a inset}
-html.ceria #prog i{background:var(--lilacD)}
-html.ceria .kartu,html.ceria .angka,html.ceria .pres{background:var(--paper);border-radius:24px;box-shadow:0 0 0 3px #ece6ff,0 8px 0 -3px rgba(63,52,112,.12)}
-html.ceria .kartu h2{color:var(--teks);font-weight:600}
-html.ceria .grid .angka{border-left:0}
-html.ceria .grid .angka:nth-child(4n+1){background:var(--pink)} html.ceria .grid .angka:nth-child(4n+2){background:var(--blue)}
-html.ceria .grid .angka:nth-child(4n+3){background:var(--peach)} html.ceria .grid .angka:nth-child(4n+4){background:var(--mint)}
-html.ceria .angka b{color:var(--teks)} html.ceria .angka span{color:#5d5287}
-html.ceria .btn{border-radius:999px;background:var(--lilacD);box-shadow:0 3px 0 rgba(63,52,112,.18)}
-html.ceria .btn.sek{background:var(--lilac);color:var(--teks)}
-html.ceria .btn.kuning{background:var(--peach);color:#8a5a00}
-html.ceria .btn.merah{background:var(--pink);color:#c2185b}
-html.ceria .btn.hijau{background:var(--mintD)}
-html.ceria .chip{border-radius:999px;border:2px solid var(--lilac);background:#fff}
-html.ceria .chip.on{background:var(--lilacD);border-color:var(--lilacD);color:#fff}
-html.ceria input,html.ceria select,html.ceria textarea{border-radius:14px;border:2px solid var(--lilac);background:#fff}
-html.ceria .badge.biru{background:var(--blue);color:#3d5fbf} html.ceria .badge.kuning{background:var(--peach);color:#9a6200} html.ceria .badge.hijau{background:var(--mint);color:#23864c}
-html.ceria nav{background:rgba(255,251,254,.92)}
-html.ceria nav button{border-radius:0 18px 18px 0;margin:3px 10px 3px 0;font-size:17px;color:var(--abu)}
-html.ceria nav button.aktif{background:var(--lilac);color:var(--teks);border-left-color:var(--lilacD)}
-html.ceria .hero,html.ceria #login .logo-teks{background:var(--lilac);color:var(--teks);border-radius:28px;border-bottom:0;box-shadow:0 0 0 4px #fff,0 0 0 6px #bfaef0}
-html.ceria .hero b .y,html.ceria #login .logo-teks b .y{color:var(--lilacD)}
-html.ceria .bar{background:var(--lilac)} html.ceria .bar i{background:var(--lilacD)}
-html.ceria .org{border-radius:20px;background:var(--paper);border:2px solid var(--lilac);border-top:5px solid var(--pinkD)}
-html.ceria .org.utama{border-top-color:var(--lilacD)} html.ceria .org .ft{border-color:var(--peach);background-color:var(--lilac)}
+html.ceria button,html.ceria input,html.ceria select,html.ceria textarea{font-family:"Fredoka",system-ui,sans-serif}
+/* tulisan tangan untuk keterangan, seperti di dashboard */
+html.ceria .ket,html.ceria label,html.ceria .daftar .isi span,html.ceria .angka span,html.ceria .pres .isi .ket,html.ceria .hero>span,html.ceria #login .logo-teks>span{font-family:"Patrick Hand",cursive;font-size:1.08em;color:#5d5287}
+/* header: kertas putih + judul dalam pill lilac */
+html.ceria header{background:var(--paper);color:var(--teks);border-bottom:0;box-shadow:0 0 0 4px #ece6ff,0 10px 0 -2px rgba(123,104,217,.18)}
+html.ceria header h1{font-weight:700;color:var(--teks);letter-spacing:.04em;flex:1}
+html.ceria header h1 .y{color:var(--biru)}
+html.ceria header h1 small{font-family:"Patrick Hand",cursive;font-size:17px;color:var(--abu);letter-spacing:0}
+html.ceria header .aksi button{border-radius:18px;color:var(--teks);font-weight:600}
+html.ceria #aHome{background:var(--lilac);box-shadow:0 0 0 2.5px var(--lilacD) inset}
+html.ceria #aBack{background:var(--blue);box-shadow:0 0 0 2.5px var(--blueD) inset}
+html.ceria #aUndo{background:var(--pink);box-shadow:0 0 0 2.5px var(--pinkD) inset}
+html.ceria #aSave{background:var(--peach);color:var(--teks);box-shadow:0 0 0 2.5px var(--peachD) inset}
+html.ceria #prog{background:var(--lilac)} html.ceria #prog i{background:var(--lilacD)}
+/* menu kiri */
+html.ceria nav{background:var(--paper);border-right:0;box-shadow:4px 0 0 #ece6ff}
+html.ceria nav button{font-weight:600;color:#5d5287;border-radius:16px;margin:4px 10px;border-left:0;padding:12px 16px}
+html.ceria nav button:hover{background:#f3efff}
+html.ceria nav button.aktif{background:var(--lilac);color:var(--teks);box-shadow:0 0 0 2.5px var(--lilacD) inset}
+/* lembar kertas utama dengan garis putus-putus */
+html.ceria main{background:var(--paper);border-radius:30px;margin-top:22px;margin-bottom:30px;padding:30px 26px;position:relative;
+  box-shadow:0 0 0 4px #ece6ff,0 14px 0 -2px rgba(123,104,217,.18),0 24px 40px -18px rgba(63,52,112,.45)}
+html.ceria main::before{content:"";position:absolute;inset:12px;border:2.5px dashed var(--line);border-radius:22px;pointer-events:none}
+html.ceria main>*{position:relative}
+/* kartu pastel berbingkai warna senada */
+html.ceria .kartu{--c:var(--lilac);--cd:var(--lilacD);background:var(--c);border-radius:22px;border:2.5px solid rgba(255,255,255,.9);box-shadow:0 0 0 2px var(--cd) inset,0 8px 0 -3px rgba(63,52,112,.12)}
+html.ceria .kartu:nth-of-type(5n+2),html.ceria .grid>.kartu:nth-child(3n+1){--c:var(--blue);--cd:var(--blueD)}
+html.ceria .kartu:nth-of-type(5n+3),html.ceria .grid>.kartu:nth-child(3n+2){--c:var(--pink);--cd:var(--pinkD)}
+html.ceria .kartu:nth-of-type(5n+4),html.ceria .grid>.kartu:nth-child(3n+3){--c:var(--peach);--cd:var(--peachD)}
+html.ceria .kartu:nth-of-type(5n+5){--c:var(--mint);--cd:var(--mintD)}
+html.ceria .kartu h2{color:var(--teks);font-weight:600;font-size:1.15rem}
+html.ceria .angka{border-left:0;border-radius:22px;border:2.5px solid rgba(255,255,255,.9)}
+html.ceria .grid .angka:nth-child(4n+1){background:var(--lilac);box-shadow:0 0 0 2px var(--lilacD) inset}
+html.ceria .grid .angka:nth-child(4n+2){background:var(--blue);box-shadow:0 0 0 2px var(--blueD) inset}
+html.ceria .grid .angka:nth-child(4n+3){background:var(--pink);box-shadow:0 0 0 2px var(--pinkD) inset}
+html.ceria .grid .angka:nth-child(4n+4){background:var(--peach);box-shadow:0 0 0 2px var(--peachD) inset}
+html.ceria .angka b{color:var(--teks);font-weight:600}
+html.ceria .pres{border-radius:22px;background:#fff;box-shadow:0 0 0 2px var(--lilacD) inset,0 8px 0 -3px rgba(63,52,112,.12);border:2.5px solid #fff}
+/* tombol: pill putih seperti tombol "Buka →" */
+html.ceria .btn{border-radius:999px;background:var(--biru);color:#fff;font-weight:600;box-shadow:0 3px 0 rgba(63,52,112,.18)}
+html.ceria .btn.sek{background:#fff;color:var(--lilacD);box-shadow:0 2px 0 rgba(63,52,112,.12)}
+html.ceria .btn.kuning{background:#fff;color:var(--peachD);box-shadow:0 0 0 2px var(--peachD) inset}
+html.ceria .btn.merah{background:#fff;color:var(--pinkD);box-shadow:0 0 0 2px var(--pinkD) inset}
+html.ceria .btn.hijau{background:#fff;color:var(--mintD);box-shadow:0 0 0 2px var(--mintD) inset}
+html.ceria .chip{border-radius:999px;border:2px solid #fff;background:#fff;color:var(--teks)}
+html.ceria .chip.on{background:var(--biru);border-color:var(--biru);color:#fff}
+html.ceria input,html.ceria select,html.ceria textarea{border-radius:12px;border:2px solid #e4dcff;background:#fff;color:var(--teks)}
+html.ceria .daftar li{border-bottom:1.5px dashed rgba(123,104,217,.3)}
+html.ceria .badge{border-radius:999px} html.ceria .badge.biru{background:#fff;color:var(--blueD)} html.ceria .badge.kuning{background:#fff;color:var(--peachD)} html.ceria .badge.hijau{background:#fff;color:var(--mintD)}
+html.ceria .siswa-btn{border-radius:14px;border:2px solid #fff;background:#fff}
+html.ceria .peringatan{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--peachD) inset;font-family:"Patrick Hand",cursive;font-size:1.05em}
+/* judul pill seperti "APLIKASI KU" */
+html.ceria .hero,html.ceria #login .logo-teks{background:var(--paper);color:var(--teks);border-radius:28px;border-bottom:0;box-shadow:0 0 0 4px #ece6ff,0 8px 0 -2px rgba(123,104,217,.18)}
+html.ceria .hero b,html.ceria #login .logo-teks b{display:inline-block;background:var(--lilac);color:var(--teks);padding:6px 30px 8px;border-radius:999px;font-weight:700;letter-spacing:.04em;
+  box-shadow:0 0 0 4px #fff,0 0 0 6px var(--line),0 8px 18px -8px rgba(63,52,112,.5);position:relative}
+html.ceria .hero b::before,html.ceria #login .logo-teks b::before{content:"✦";position:absolute;left:-22px;top:-12px;color:#f7c948;font-size:1.2rem}
+html.ceria .hero b::after,html.ceria #login .logo-teks b::after{content:"✦";position:absolute;right:-20px;top:-4px;color:#f7c948;font-size:.95rem}
+html.ceria .hero b .y,html.ceria #login .logo-teks b .y{color:var(--biru)}
+html.ceria .bar{background:#fff} html.ceria .bar i{background:var(--lilacD)}
+html.ceria .org{border-radius:20px;background:#fff;border:2.5px solid #fff;box-shadow:0 0 0 2px var(--lilacD) inset}
+html.ceria .org.utama{box-shadow:0 0 0 2px var(--pinkD) inset} html.ceria .org .ft{border-color:var(--lilac);background-color:var(--lilac)}
 html.ceria .org .jb{background:var(--peach);color:#8a5a00}
-html.ceria .siswa-btn{border-radius:16px;border:2px solid var(--lilac)}
-html.ceria .peringatan{background:var(--peach);border-radius:16px}
-html.ceria .modal .kotak{background:var(--paper);border-radius:26px 26px 0 0} html.ceria .mhead{background:var(--paper)}
+html.ceria .modal .kotak{background:var(--paper);border-radius:26px 26px 0 0;box-shadow:0 0 0 4px #ece6ff} html.ceria .mhead{background:var(--paper)}
 @media(min-width:700px){html.ceria .modal .kotak{border-radius:26px}}
-html.ceria .tema-pilih button{margin:0;border-radius:12px;font-size:13px;border:2px solid var(--lilac)}
-html.ceria .tema-pilih button.on{background:var(--lilacD);border-color:var(--lilacD);color:#fff}
-html.ceria table.t th{background:var(--lilac)}
-html.ceria #toast{border-radius:18px;background:var(--teks)}
-html.ceria #notif{border-radius:18px;background:var(--mintD)}
-@media(max-width:640px){html.ceria nav button{font-size:11.5px;margin:2px 3px 2px 0;padding:14px 1px;border-radius:0 14px 14px 0}}
+html.ceria .tema-pilih{border-top:1.5px dashed var(--line)}
+html.ceria .tema-pilih button{margin:0;border-radius:12px;font-size:13px;border:2px solid var(--lilac);padding:8px 4px;box-shadow:none}
+html.ceria .tema-pilih button.on{background:var(--lilac);border-color:var(--lilacD);color:var(--teks)}
+html.ceria table.t th{background:#fff} html.ceria table.t td,html.ceria table.t th{border-color:#e4dcff}
+html.ceria #toast{border-radius:18px;background:var(--teks)} html.ceria #notif{border-radius:18px;background:var(--mintD)}
+@media(max-width:640px){html.ceria nav button{font-size:11.5px;margin:3px 4px;padding:12px 2px;border-radius:12px} html.ceria main{padding:22px 14px;border-radius:22px;margin:14px 8px 20px calc(var(--nw) + 8px)} html.ceria main::before{inset:7px}}
 
 /* Cetak */
 #cetak{display:none}
@@ -248,6 +280,7 @@ html.ceria #notif{border-radius:18px;background:var(--mintD)}
 
 <!-- APLIKASI -->
 <header id="hdr" class="hidden">
+  <img src="icon-192.png" alt="" class="ikon-app">
   <h1>OSIS <span class="y">LIMATA</span><small id="hdrSub">SMP Negeri 5 Tangerang</small></h1>
   <div class="aksi">
     <button id="aHome" title="Ke Beranda"><b>⌂</b>Home</button>
