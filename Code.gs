@@ -1,5 +1,5 @@
 /**
- * BACKEND APLIKASI PEMBINA OSIS — SMP Negeri 5 Tangerang
+ * BACKEND APLIKASI OSIS LIMATA — SMP Negeri 5 Tangerang
  * Tempel seluruh isi file ini di Extensions > Apps Script pada Google Sheet.
  * Lalu jalankan fungsi "setup" sekali, kemudian Deploy > New deployment > Web app
  * (Execute as: Me, Who has access: Anyone).
@@ -11,10 +11,12 @@ const TABLES = {
   pelanggaran: ['id', 'tanggal', 'siswaId', 'nama', 'kelas', 'jenis', 'ket', 'petugas', 'dibuat', 'hapus'],
   terlambat:   ['id', 'tanggal', 'jam', 'siswaId', 'nama', 'kelas', 'alasan', 'petugas', 'dibuat', 'hapus'],
   prestasi:    ['id', 'tanggal', 'siswa', 'lomba', 'bidang', 'tingkat', 'juara', 'penyelenggara', 'foto', 'ucapan', 'petugas', 'dibuat', 'hapus'],
+  pengurus:    ['id', 'siswaId', 'nama', 'kelas', 'jabatan', 'sekbid', 'hp', 'periode', 'hapus'],
+  proker:      ['id', 'sekbid', 'kegiatan', 'tujuan', 'sasaran', 'pj', 'mulai', 'selesai', 'tempat', 'rab', 'anggaran', 'sumber', 'status', 'setuju', 'realisasi', 'hasil', 'foto', 'petugas', 'dibuat', 'hapus'],
   config:      ['id', 'value']
 };
 // Tabel yang boleh diisi pengurus OSIS
-const TABEL_PENGURUS = ['pelanggaran', 'terlambat', 'prestasi'];
+const TABEL_PENGURUS = ['pelanggaran', 'terlambat', 'prestasi', 'proker'];
 
 /** Jalankan sekali dari editor Apps Script. */
 function setup() {
