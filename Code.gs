@@ -11,7 +11,7 @@ const TABLES = {
   pelanggaran: ['id', 'tanggal', 'siswaId', 'nama', 'kelas', 'jenis', 'ket', 'petugas', 'dibuat', 'hapus'],
   terlambat:   ['id', 'tanggal', 'jam', 'siswaId', 'nama', 'kelas', 'alasan', 'petugas', 'dibuat', 'hapus'],
   prestasi:    ['id', 'tanggal', 'siswa', 'lomba', 'bidang', 'tingkat', 'juara', 'penyelenggara', 'foto', 'ucapan', 'petugas', 'dibuat', 'hapus'],
-  pengurus:    ['id', 'siswaId', 'nama', 'kelas', 'jabatan', 'sekbid', 'hp', 'periode', 'hapus'],
+  pengurus:    ['id', 'siswaId', 'nama', 'kelas', 'jabatan', 'sekbid', 'hp', 'periode', 'hapus', 'foto'],
   proker:      ['id', 'sekbid', 'kegiatan', 'tujuan', 'sasaran', 'pj', 'mulai', 'selesai', 'tempat', 'rab', 'anggaran', 'sumber', 'status', 'setuju', 'realisasi', 'hasil', 'foto', 'petugas', 'dibuat', 'hapus'],
   config:      ['id', 'value']
 };
